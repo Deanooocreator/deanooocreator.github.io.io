@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SEECAPCUT - Linktree Creator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+    /* Menggunakan Oranye khas Neobrutalism agar match dengan logo lv_0_20260605163203.jpg */
+    background: #FF5500;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 2px, transparent 2px);
+    background-size: 40px 40px;
+    padding: 30px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    background: #F5F5F5;
+    border: 4px solid #111;
+    border-radius: 24px;
+    box-shadow: 8px 8px 0 #111;
+    padding: 24px 16px;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15) both;
+}
+
+.profile-container {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid #111;
+    background: #FF5500; 
+    margin: 0 auto 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.profile-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tagline {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #FF5500; /* Disesuaikan dengan tema oranye */
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.line {
+    width: 75%;
+    height: 4px;
+    background: #111;
+    margin: 0 auto 14px;
+}
+
+.desc {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #111;
+    font-weight: 700;
+}
+
+/* Base style untuk semua link */
+.link {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 15px;
+    margin-bottom: 16px;
+    border: 4px solid #111;
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 #111;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+
+/* WARNA TOMBOL SESUAI REVISI */
+
+/* TikTok - Hitam (Teks Putih) */
+.link-tiktok {
+    background: #111111;
+    color: #FFFFFF;
+}
+
+/* CapCut - Putih (Teks Hitam) */
+.link-capcut {
+    background: #FFFFFF;
+    color: #111111;
+}
+
+/* Instagram - Pink Terang Pop-Art / Magenta */
+.link-ig {
+    background: #FF007F;
+    color: #111111;
+}
+
+/* Facebook - Biru Cerah */
+.link-facebook {
+    background: #3399FF;
+    color: #111111;
+}
+
+
+/* INTERAKSI & ANIMASI */
+
+/* Efek Hover untuk Laptop/Desktop */
+@media (hover: hover) {
+    .link:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 8px 8px 0 #111;
+    }
+    .link-tiktok:hover { background: #222222; }
+    .link-capcut:hover { background: #eeeeee; }
+    .link-ig:hover { background: #ff3399; }
+    .link-facebook:hover { background: #4da6ff; }
+}
+
+/* Efek Aktif saat ditekan jari di HP (Smooth) */
+.link:active {
+    transform: translate(4px, 4px) !important;
+    box-shadow: 2px 2px 0 #111 !important;
+}
+
+/* Animasi Masuk Berurutan */
+.link:nth-child(2) { animation: fadeInUp 0.4s ease 0.05s both; }
+.link:nth-child(3) { animation: fadeInUp 0.4s ease 0.1s both; }
+.link:nth-child(4) { animation: fadeInUp 0.4s ease 0.15s both; }
+.link:nth-child(5) { animation: fadeInUp 0.4s ease 0.2s both; }
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    animation: fadeInUp 0.4s ease 0.25s both;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Card Profil Utama -->
+    <div class="card">
+        <div class="profile-container">
+            <!-- Memanggil file gambar lv_0_20260605163203.jpg sebagai foto profil -->
+            <img src="lv_0_20260605163203.jpg" alt="SEECAPCUT">
+        </div>
+        
+        <h1>SEECAPCUT</h1>
+        <div class="tagline">CREATOR • EDITOR • VIDEO</div>
+        <div class="line"></div>
+        <div class="desc">CapCut AMV & Template Editor • Video Content Creator</div>
+    </div>
+
+    <!-- Tombol Link Sosmed Terbaru -->
+    <a class="link link-tiktok" href="https://www.tiktok.com/@seecapcut?_r=1&_t=ZS-96xWy7G96s4" target="_blank">TikTok</a>
+    
+    <a class="link link-capcut" href="https://mobile.capcutshare.com/sv2/ZSQ8hnvGM/" target="_blank">CapCut</a>
+    
+    <a class="link link-ig" href="https://www.instagram.com/seecapcut?igsh=MW43Z3N6cDVvdWloYQ==" target="_blank">Instagram</a>
+    
+    <a class="link link-facebook" href="https://www.facebook.com/share/1D3RLFeWDC/" target="_blank">Facebook</a>
+
+    <!-- Footer -->
+    <div class="footer">
+        © SEECAPCUT
+    </div>
+
+</div>
+
+</body>
+</html>
